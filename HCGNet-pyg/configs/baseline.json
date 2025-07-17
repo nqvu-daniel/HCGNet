@@ -1,9 +1,0 @@
-{
-    "backbone": "baseline",
-    "atom": {
-        "linear": [64, 128]
-    },
-    "fcn": {
-        "mlp": [256, 128, 64]
-    }
-}
