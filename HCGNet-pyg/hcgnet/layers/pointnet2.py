@@ -2,13 +2,13 @@
 import torch
 from torch import nn
 from torch_geometric.nn import PointNetConv, fps, radius, knn_interpolate, knn_graph
-from torch_scatter import scatter_max, scatter_mean
+# torch_scatter not needed - using pure PyTorch operations
 
 class SAModule(nn.Module):
     def __init__(self, ratio: float, r: float, mlp_ch: list[int]):
         super().__init__()
         self.ratio, self.r = ratio, r
-        self.conv = PointNetConv(nn=nn.Sequential(
+        self.conv = PointNetConv(local_nn=nn.Sequential(
             nn.Linear(mlp_ch[0], mlp_ch[1]), nn.SiLU(),
             nn.Linear(mlp_ch[1], mlp_ch[2]), nn.SiLU(),
             nn.Linear(mlp_ch[2], mlp_ch[3])
@@ -93,8 +93,18 @@ class SAModule_res(nn.Module):
         return x, new_xyz
 
 class FPModule(nn.Module):
-    def __init__(self, mlp_channels: list[int]):
+    def __init__(self, *args):
         super().__init__()
+        
+        # Handle both calling conventions:
+        # FPModule([in_c, out_c]) or FPModule(in_c, out_c)
+        if len(args) == 1 and isinstance(args[0], list):
+            mlp_channels = args[0]
+        elif len(args) == 2:
+            mlp_channels = [args[0], args[1]]
+        else:
+            raise ValueError(f"FPModule expects either a list or two integers, got {args}")
+        
         layers = []
         for i in range(len(mlp_channels) - 1):
             layers.extend([

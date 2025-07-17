@@ -1,0 +1,12 @@
+# Core PyTorch for the latest MPS and CUDA support
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1
+
+# PyTorch Geometric - compatible with PyTorch 2.7.1
+torch-geometric==2.6.0
+
+# Other essential libraries
+tqdm==4.67.1
+numpy==1.26.4
+scipy==1.15.3

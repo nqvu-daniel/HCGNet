@@ -34,8 +34,8 @@ class _CFPFuse(nn.Module):
             nn.LeakyReLU(negative_slope=0.2, inplace=True)
         )
         
-        # Residual connection
-        self.residual_proj = nn.Conv1d(geom_c, geom_c, 1, bias=False) if geom_c != geom_c else nn.Identity()
+        # Residual connection (always identity since geom_c == geom_c)
+        self.residual_proj = nn.Identity()
         
     def forward(self, geom: torch.Tensor, near: torch.Tensor, far: torch.Tensor):
         """

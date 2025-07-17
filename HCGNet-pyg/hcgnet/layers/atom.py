@@ -2,7 +2,7 @@ from __future__ import annotations
 import torch, math
 from torch import nn
 from torch_geometric.nn import knn_graph
-from torch_scatter import scatter_mean
+# torch_scatter not needed - using pure PyTorch operations
 
 class AtomLinear(nn.Module):
     """Atom linear layer matching legacy implementation with KD hydrophobicity support."""
