@@ -1,3 +1,7 @@
+import sys
+import os
+sys.path.append('.')
+
 import torch, tqdm, json
 from torch.utils.data import DataLoader
 from hcgnet.models.hcgnet import HCGNet
@@ -8,7 +12,7 @@ from hcgnet.device import get_device
 from torch.cuda.amp import autocast, GradScaler
 
 CONFIG_PATH = "configs/site_multiscale+chem.json"
-DATA_PICKLE = "data/site_pickle/train.pickle"
+DATA_PICKLE = "data/site_processed/train.pickle"
 
 with open(CONFIG_PATH) as f: cfg=json.load(f)
 model=HCGNet(cfg).to(get_device())
